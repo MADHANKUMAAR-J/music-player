@@ -1,0 +1,251 @@
+:root {
+  --bg: #0b0d17;
+  --panel: #14172a;
+  --card: #1d2140;
+  --text: #ffffff;
+  --muted: #a4a8ff;
+  --accent: #1db954;
+  --radius: 16px;
+  --transition: 0.25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Layout */
+.app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #05060c;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 36px;
+}
+
+.menu a {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.menu a:hover,
+.menu .active {
+  color: var(--text);
+}
+
+.library {
+  margin-top: auto;
+}
+
+.library span {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.library a {
+  display: block;
+  margin-top: 12px;
+  color: #d3d6ff;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.library a:hover {
+  color: var(--accent);
+}
+
+/* Main */
+.content {
+  padding: 32px 48px 140px;
+}
+
+/* Hero */
+.hero {
+  height: 240px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ff6ec4, #7873f5);
+  display: flex;
+  align-items: flex-end;
+  padding: 36px;
+  margin-bottom: 48px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 6px;
+}
+
+.hero p {
+  opacity: 0.9;
+}
+
+/* Sections */
+.section {
+  margin-bottom: 56px;
+}
+
+.section h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+/* Cards */
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: var(--radius);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.card span {
+  display: block;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+/* Songs */
+.song-list {
+  display: grid;
+  gap: 14px;
+}
+
+.song {
+  display: grid;
+  grid-template-columns: 48px 1fr 50px;
+  gap: 16px;
+  align-items: center;
+  background: var(--panel);
+  padding: 14px 18px;
+  border-radius: 14px;
+  transition: background var(--transition);
+}
+
+.song:hover {
+  background: #1a1e3a;
+}
+
+.song img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.song-info span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Artists */
+.artist-row {
+  display: flex;
+  gap: 32px;
+}
+
+.artist {
+  text-align: center;
+  cursor: pointer;
+}
+
+.artist img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.artist:hover img {
+  transform: scale(1.05);
+}
+
+.artist span {
+  display: block;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+/* Player */
+.player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 96px;
+  background: #05060c;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.player img {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+}
+
+.player-info span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.play-btn {
+  margin-left: auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.play-btn:hover {
+  transform: scale(1.1);
+}
